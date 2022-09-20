@@ -121,9 +121,6 @@ namespace SolidTradeServer.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<int?>("CurrentKnockoutPositionId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("GoodUntil")
                         .HasColumnType("datetimeoffset");
 
@@ -155,8 +152,6 @@ namespace SolidTradeServer.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("CurrentKnockoutPositionId");
 
                     b.HasIndex("PortfolioId");
 
@@ -173,9 +168,6 @@ namespace SolidTradeServer.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<int?>("CurrentWarrantPositionId")
-                        .HasColumnType("int");
-
                     b.Property<DateTimeOffset>("GoodUntil")
                         .HasColumnType("datetimeoffset");
 
@@ -207,8 +199,6 @@ namespace SolidTradeServer.Migrations
                         .HasColumnType("datetimeoffset");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("CurrentWarrantPositionId");
 
                     b.HasIndex("PortfolioId");
 
@@ -447,34 +437,22 @@ namespace SolidTradeServer.Migrations
 
             modelBuilder.Entity("SolidTradeServer.Data.Entities.OngoingKnockoutPosition", b =>
                 {
-                    b.HasOne("SolidTradeServer.Data.Entities.KnockoutPosition", "CurrentKnockoutPosition")
-                        .WithMany()
-                        .HasForeignKey("CurrentKnockoutPositionId");
-
                     b.HasOne("SolidTradeServer.Data.Entities.Portfolio", "Portfolio")
                         .WithMany("OngoingKnockOutPositions")
                         .HasForeignKey("PortfolioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("CurrentKnockoutPosition");
-
                     b.Navigation("Portfolio");
                 });
 
             modelBuilder.Entity("SolidTradeServer.Data.Entities.OngoingWarrantPosition", b =>
                 {
-                    b.HasOne("SolidTradeServer.Data.Entities.WarrantPosition", "CurrentWarrantPosition")
-                        .WithMany()
-                        .HasForeignKey("CurrentWarrantPositionId");
-
                     b.HasOne("SolidTradeServer.Data.Entities.Portfolio", "Portfolio")
                         .WithMany("OngoingWarrantPositions")
                         .HasForeignKey("PortfolioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("CurrentWarrantPosition");
 
                     b.Navigation("Portfolio");
                 });
