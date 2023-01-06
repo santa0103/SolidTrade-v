@@ -6,509 +6,349 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
-namespace Infrastructure.Persistence.Database.Migrations;
-
-[DbContext(typeof(ApplicationDbContext))]
-partial class DbSolidTradeModelSnapshot : ModelSnapshot
+namespace Infrastructure.Persistence.Database.Migrations
 {
-    protected override void BuildModel(ModelBuilder modelBuilder)
+    [DbContext(typeof(ApplicationDbContext))]
+    partial class DbSolidTradeModelSnapshot : ModelSnapshot
     {
+        protected override void BuildModel(ModelBuilder modelBuilder)
+        {
 #pragma warning disable 612, 618
-        modelBuilder
-            .HasAnnotation("Relational:MaxIdentifierLength", 128)
-            .HasAnnotation("ProductVersion", "5.0.12")
-            .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.HistoricalPosition", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
+            modelBuilder
+                .HasAnnotation("Relational:MaxIdentifierLength", 128)
+                .HasAnnotation("ProductVersion", "5.0.12")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            b.Property<decimal>("BuyInPrice")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+            modelBuilder.Entity("Domain.Entities.HistoricalPosition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            b.Property<int>("BuyOrSell")
-                .HasColumnType("int");
+                    b.Property<decimal>("BuyInPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.Property<int>("BuyOrSell")
+                        .HasColumnType("int");
 
-            b.Property<string>("Isin")
-                .IsRequired()
-                .HasMaxLength(12)
-                .HasColumnType("nvarchar(12)");
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.Property<decimal>("NumberOfShares")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+                    b.Property<string>("Isin")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("nvarchar(12)");
 
-            b.Property<decimal>("Performance")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+                    b.Property<decimal>("NumberOfShares")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
-            b.Property<int>("PositionType")
-                .HasColumnType("int");
+                    b.Property<decimal>("Performance")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
+                    b.Property<int>("PositionType")
+                        .HasColumnType("int");
 
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.Property<byte[]>("TimeStamp")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
 
-            b.Property<int>("UserId")
-                .HasColumnType("int");
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.HasKey("Id");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
-            b.HasIndex("UserId");
+                    b.HasKey("Id");
 
-            b.ToTable("HistoricalPositions");
-        });
+                    b.HasIndex("UserId");
 
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.KnockoutPosition", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                    b.ToTable("HistoricalPositions");
+                });
 
-            b.Property<decimal>("BuyInPrice")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+            modelBuilder.Entity("Domain.Entities.Portfolio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.Property<decimal>("Cash")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
-            b.Property<string>("Isin")
-                .IsRequired()
-                .HasMaxLength(12)
-                .HasColumnType("nvarchar(12)");
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.Property<decimal>("NumberOfShares")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+                    b.Property<decimal>("InitialCash")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
-            b.Property<int>("PortfolioId")
-                .HasColumnType("int");
+                    b.Property<byte[]>("TimeStamp")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
 
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
-            b.HasKey("Id");
+                    b.HasKey("Id");
 
-            b.HasIndex("PortfolioId");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
-            b.ToTable("KnockoutPositions");
-        });
+                    b.ToTable("Portfolios");
+                });
 
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.OngoingKnockoutPosition", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+            modelBuilder.Entity("Domain.Entities.Position", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.Property<decimal>("BuyInPrice")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
-            b.Property<DateTimeOffset>("GoodUntil")
-                .HasColumnType("datetimeoffset");
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.Property<string>("Isin")
-                .IsRequired()
-                .HasMaxLength(12)
-                .HasColumnType("nvarchar(12)");
+                    b.Property<string>("Isin")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("nvarchar(12)");
 
-            b.Property<decimal>("NumberOfShares")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+                    b.Property<decimal>("NumberOfShares")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
-            b.Property<int>("PortfolioId")
-                .HasColumnType("int");
+                    b.Property<int>("PortfolioId")
+                        .HasColumnType("int");
 
-            b.Property<decimal>("Price")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+                    b.Property<byte[]>("TimeStamp")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
 
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(8)");
 
-            b.Property<int>("Type")
-                .HasColumnType("int");
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.HasKey("Id");
 
-            b.HasKey("Id");
+                    b.HasIndex("PortfolioId");
 
-            b.HasIndex("PortfolioId");
+                    b.ToTable("Positions");
+                });
 
-            b.ToTable("OngoingKnockoutPositions");
-        });
+            modelBuilder.Entity("Domain.Entities.ProductImageRelation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.OngoingWarrantPosition", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+                    b.Property<string>("CorrespondingImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("nvarchar(512)");
 
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.Property<DateTimeOffset>("GoodUntil")
-                .HasColumnType("datetimeoffset");
+                    b.Property<string>("Isin")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("nvarchar(12)");
 
-            b.Property<string>("Isin")
-                .IsRequired()
-                .HasMaxLength(12)
-                .HasColumnType("nvarchar(12)");
+                    b.Property<int>("ThemeColor")
+                        .HasColumnType("int");
 
-            b.Property<decimal>("NumberOfShares")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+                    b.Property<byte[]>("TimeStamp")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
 
-            b.Property<int>("PortfolioId")
-                .HasColumnType("int");
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.Property<decimal>("Price")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
+                    b.HasKey("Id");
 
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
+                    b.ToTable("ProductImageRelations");
+                });
 
-            b.Property<int>("Type")
-                .HasColumnType("int");
+            modelBuilder.Entity("Domain.Entities.StandingOrder", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
 
-            b.HasKey("Id");
+                    b.Property<DateTimeOffset>("GoodUntil")
+                        .HasColumnType("datetimeoffset");
 
-            b.HasIndex("PortfolioId");
+                    b.Property<string>("Isin")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .HasColumnType("nvarchar(12)");
 
-            b.ToTable("OngoingWarrantPositions");
-        });
+                    b.Property<decimal>("NumberOfShares")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<int>("OrderType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PortfolioId")
+                        .HasColumnType("int");
 
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.Portfolio", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-            b.Property<decimal>("Cash")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
-
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.Property<decimal>("InitialCash")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
-
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
-
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.Property<int>("UserId")
-                .HasColumnType("int");
-
-            b.HasKey("Id");
-
-            b.HasIndex("UserId")
-                .IsUnique();
-
-            b.ToTable("Portfolios");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.ProductImageRelation", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-            b.Property<string>("CorrespondingImageUrl")
-                .IsRequired()
-                .HasMaxLength(512)
-                .HasColumnType("nvarchar(512)");
-
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.Property<string>("Isin")
-                .IsRequired()
-                .HasMaxLength(12)
-                .HasColumnType("nvarchar(12)");
-
-            b.Property<int>("ThemeColor")
-                .HasColumnType("int");
-
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
-
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.HasKey("Id");
-
-            b.ToTable("ProductImageRelations");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.StockPosition", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-            b.Property<decimal>("BuyInPrice")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
-
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.Property<string>("Isin")
-                .IsRequired()
-                .HasMaxLength(12)
-                .HasColumnType("nvarchar(12)");
-
-            b.Property<decimal>("NumberOfShares")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
-
-            b.Property<int>("PortfolioId")
-                .HasColumnType("int");
-
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
-
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.HasKey("Id");
-
-            b.HasIndex("PortfolioId");
-
-            b.ToTable("StockPositions");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.User", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-            b.Property<string>("Bio")
-                .IsRequired()
-                .HasMaxLength(512)
-                .HasColumnType("nvarchar(512)");
-
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.Property<string>("DisplayName")
-                .IsRequired()
-                .HasMaxLength(32)
-                .HasColumnType("nvarchar(32)");
-
-            b.Property<string>("Email")
-                .IsRequired()
-                .HasMaxLength(64)
-                .HasColumnType("nvarchar(64)");
-
-            b.Property<bool>("HasPublicPortfolio")
-                .HasColumnType("bit");
-
-            b.Property<string>("ProfilePictureUrl")
-                .HasMaxLength(255)
-                .HasColumnType("nvarchar(255)");
-
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
-
-            b.Property<string>("Uid")
-                .IsRequired()
-                .HasMaxLength(128)
-                .HasColumnType("nvarchar(128)");
-
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.Property<string>("Username")
-                .IsRequired()
-                .HasMaxLength(32)
-                .HasColumnType("nvarchar(32)");
-
-            b.HasKey("Id");
-
-            b.ToTable("Users");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.WarrantPosition", b =>
-        {
-            b.Property<int>("Id")
-                .ValueGeneratedOnAdd()
-                .HasColumnType("int")
-                .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-            b.Property<decimal>("BuyInPrice")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
-
-            b.Property<DateTimeOffset>("CreatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.Property<string>("Isin")
-                .IsRequired()
-                .HasMaxLength(12)
-                .HasColumnType("nvarchar(12)");
-
-            b.Property<decimal>("NumberOfShares")
-                .HasPrecision(18, 4)
-                .HasColumnType("decimal(18,4)");
-
-            b.Property<int>("PortfolioId")
-                .HasColumnType("int");
-
-            b.Property<byte[]>("TimeStamp")
-                .IsConcurrencyToken()
-                .ValueGeneratedOnAddOrUpdate()
-                .HasColumnType("rowversion");
-
-            b.Property<DateTimeOffset>("UpdatedAt")
-                .HasColumnType("datetimeoffset");
-
-            b.HasKey("Id");
-
-            b.HasIndex("PortfolioId");
-
-            b.ToTable("WarrantPositions");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.HistoricalPosition", b =>
-        {
-            b.HasOne("SolidTradeServer.Data.Entities.User", null)
-                .WithMany("HistoricalPositions")
-                .HasForeignKey("UserId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired();
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.KnockoutPosition", b =>
-        {
-            b.HasOne("SolidTradeServer.Data.Entities.Portfolio", "Portfolio")
-                .WithMany("KnockOutPositions")
-                .HasForeignKey("PortfolioId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired();
-
-            b.Navigation("Portfolio");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.OngoingKnockoutPosition", b =>
-        {
-            b.HasOne("SolidTradeServer.Data.Entities.Portfolio", "Portfolio")
-                .WithMany("OngoingKnockOutPositions")
-                .HasForeignKey("PortfolioId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired();
-
-            b.Navigation("Portfolio");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.OngoingWarrantPosition", b =>
-        {
-            b.HasOne("SolidTradeServer.Data.Entities.Portfolio", "Portfolio")
-                .WithMany("OngoingWarrantPositions")
-                .HasForeignKey("PortfolioId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired();
-
-            b.Navigation("Portfolio");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.Portfolio", b =>
-        {
-            b.HasOne("SolidTradeServer.Data.Entities.User", "User")
-                .WithOne("Portfolio")
-                .HasForeignKey("SolidTradeServer.Data.Entities.Portfolio", "UserId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired();
-
-            b.Navigation("User");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.StockPosition", b =>
-        {
-            b.HasOne("SolidTradeServer.Data.Entities.Portfolio", "Portfolio")
-                .WithMany("StockPositions")
-                .HasForeignKey("PortfolioId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired();
-
-            b.Navigation("Portfolio");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.WarrantPosition", b =>
-        {
-            b.HasOne("SolidTradeServer.Data.Entities.Portfolio", "Portfolio")
-                .WithMany("WarrantPositions")
-                .HasForeignKey("PortfolioId")
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired();
-
-            b.Navigation("Portfolio");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.Portfolio", b =>
-        {
-            b.Navigation("KnockOutPositions");
-
-            b.Navigation("OngoingKnockOutPositions");
-
-            b.Navigation("OngoingWarrantPositions");
-
-            b.Navigation("StockPositions");
-
-            b.Navigation("WarrantPositions");
-        });
-
-        modelBuilder.Entity("SolidTradeServer.Data.Entities.User", b =>
-        {
-            b.Navigation("HistoricalPositions");
-
-            b.Navigation("Portfolio");
-        });
+                    b.Property<int>("PositionType")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
+
+                    b.Property<byte[]>("TimeStamp")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PortfolioId");
+
+                    b.ToTable("StandingOrders");
+                });
+
+            modelBuilder.Entity("Domain.Entities.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Bio")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .HasColumnType("nvarchar(512)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<bool>("HasPublicPortfolio")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ProfilePictureUrl")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<byte[]>("TimeStamp")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("Uid")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Domain.Entities.HistoricalPosition", b =>
+                {
+                    b.HasOne("Domain.Entities.User", null)
+                        .WithMany("HistoricalPositions")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Domain.Entities.Portfolio", b =>
+                {
+                    b.HasOne("Domain.Entities.User", "User")
+                        .WithOne("Portfolio")
+                        .HasForeignKey("Domain.Entities.Portfolio", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Position", b =>
+                {
+                    b.HasOne("Domain.Entities.Portfolio", "Portfolio")
+                        .WithMany("Positions")
+                        .HasForeignKey("PortfolioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Portfolio");
+                });
+
+            modelBuilder.Entity("Domain.Entities.StandingOrder", b =>
+                {
+                    b.HasOne("Domain.Entities.Portfolio", "Portfolio")
+                        .WithMany("StandingOrders")
+                        .HasForeignKey("PortfolioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Portfolio");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Portfolio", b =>
+                {
+                    b.Navigation("Positions");
+
+                    b.Navigation("StandingOrders");
+                });
+
+            modelBuilder.Entity("Domain.Entities.User", b =>
+                {
+                    b.Navigation("HistoricalPositions");
+
+                    b.Navigation("Portfolio");
+                });
 #pragma warning restore 612, 618
+        }
     }
 }
