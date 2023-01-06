@@ -16,7 +16,7 @@ public class OngoingPositionRequestDto
     public decimal PriceThreshold { get; set; }
 
     [Required]
-    public EnterOrExitPositionType? Type { get; set; }
+    public OrderType? Type { get; set; }
         
     [Required]
     [IsFutureDate(ErrorMessage = ErrorMessages.GoodUntilErrorMessage)]

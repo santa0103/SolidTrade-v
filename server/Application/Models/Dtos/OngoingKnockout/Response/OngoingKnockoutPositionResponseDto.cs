@@ -9,7 +9,7 @@ public class OngoingKnockoutPositionResponseDto : BaseEntity
         
     public string Isin { get; set; }
         
-    public EnterOrExitPositionType Type { get; set; }
+    public OrderType Type { get; set; }
         
     public OngoingKnockoutPositionResponseDto CurrentKnockoutPosition { get; set; }
     public decimal Price { get; set; }
